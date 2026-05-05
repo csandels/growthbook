@@ -254,10 +254,10 @@ export class OpenIdAuthConnection implements AuthConnection {
   }
   private getMaxAge(tokenSet: TokenSet) {
     if (tokenSet.expires_in) {
-      return tokenSet.expires_in;
+      return tokenSet.expires_in * 1000;
     }
     if (tokenSet.expires_at) {
-      return Math.floor(tokenSet.expires_at - Date.now() / 1000);
+      return Math.max(0, Math.floor(tokenSet.expires_at * 1000 - Date.now()));
     }
     return 0;
   }

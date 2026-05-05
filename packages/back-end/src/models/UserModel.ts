@@ -105,7 +105,10 @@ export async function getUserById(id: string): Promise<UserInterface | null> {
 export async function getUserByEmail(
   email: string,
 ): Promise<UserInterface | null> {
-  const user = await getCollection(COLLECTION).findOne({ email });
+  const user = await getCollection(COLLECTION).findOne(
+    { email },
+    { collation: { locale: "en", strength: 2 } },
+  );
   return user ? toInterface(user) : null;
 }
 
@@ -147,7 +150,7 @@ export async function createUser({
   return toInterface(
     await UserModel.create({
       name,
-      email,
+      email: email.toLowerCase(),
       passwordHash,
       id: uniqid("u_"),
       verified,
